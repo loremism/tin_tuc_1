@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% load static %}
+{% block body_block %}
+
+<!-- Main News Slider Start -->
+{% for news in main_news %}
+    <div>
+        <a href="{% url 'news_detail' news.pk %}">
+            <img src="{{ news.image.url }}" alt="{{ news.title }}">
+        </a>
+        <h2>
+            <a href="{% url 'news_detail' news.pk %}">{{ news.title }}</a>
+        </h2>
+        <p>{{ news.category }} | {{ news.created_at|date:"M d, Y" }}</p>
+    </div>
+{% endfor %}
+
+{% for news in side_news %}
+    <div>
+        <a href="{% url 'news_detail' news.pk %}">
+            <img src="{{ news.image.url }}" alt="{{ news.title }}">
+        </a>
+        <h6>
+            <a href="{% url 'news_detail' news.pk %}">{{ news.title }}</a>
+        </h6>
+        <p>{{ news.category }} | {{ news.created_at|date:"M d, Y" }}</p>
+    </div>
+{% endfor %}
+
+<!-- Main News Slider End -->
+
+{% endblock %}

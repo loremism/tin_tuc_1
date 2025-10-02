@@ -1,0 +1,31 @@
+"""
+URL configuration for trang_tin_tuc project.
+
+The `urlpatterns` list routes URLs to views. For more information please see:
+    https://docs.djangoproject.com/en/5.2/topics/http/urls/
+Examples:
+Function views
+    1. Add an import:  from my_app import views
+    2. Add a URL to urlpatterns:  path('', views.home, name='home')
+Class-based views
+    1. Add an import:  from other_app.views import Home
+    2. Add a URL to urlpatterns:  path('', Home.as_view(), name='home')
+Including another URLconf
+    1. Import the include() function: from django.urls import include, path
+    2. Add a URL to urlpatterns:  path('blog/', include('blog.urls'))
+"""
+from django.contrib import admin
+from django.urls import path
+from tin_tuc_app import views
+urlpatterns = [
+    path('admin/', admin.site.urls),
+    path('',views.index,name='index'),
+    path('category/', views.category, name='category'),
+    path('single/', views.single, name='single'),
+    path('contact/', views.contact, name='contact'),
+    path('news_slider/', views.news_slider, name='news_slider'),
+    path('news/<int:pk>/', views.news_detail, name='news_detail'),
+    path('featured/', views.news_featured, name='news_featured'),
+    path('featured/<int:pk>/', views.featured_detail, name='featured_detail'),
+    path('category_detail/', views.category_detail, name='category_detail'),
+]
